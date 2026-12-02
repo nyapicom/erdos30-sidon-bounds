@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Erdős Problem 30: upper bounds for the largest Sidon set in `{1, …, N}`

@@ -1,6 +1,7 @@
 module
 
 public import Erdos30Sidon.Basic
+public import Mathlib
 
 /-!
 # Upper bounds for Sidon sets in an interval
