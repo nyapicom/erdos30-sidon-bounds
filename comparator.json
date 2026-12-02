@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos30Sidon.balogh_furedi_roy", "Erdos30Sidon.obryant"],
+  "definition_names": ["Erdos30Sidon.IsSidon", "Erdos30Sidon.h"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper bounds for Sidon sets: Balogh–Füredi–Roy and O'Bryant (Erdős Problem 30)"
+  description: >-
+    Formal proofs that the largest Sidon subset of {1, ..., N} has at most
+    √N + 0.998 N^{1/4} elements (Balogh, Füredi and Roy, 2023) and at most
+    √N + 0.99703 N^{1/4} elements (O'Bryant, 2022) for all sufficiently large N,
+    stated as in Erdős Problem 30 of google-deepmind/formal-conjectures. The
+    development also proves the Erdős–Turán window inequality and Lindström's
+    bound √N + N^{1/4} + 1 on the way.
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B83", "05D99"]
+
+sources:
+  - title: "An upper bound on the size of Sidon sets"
+    authors:
+      - "József Balogh"
+      - "Zoltán Füredi"
+      - "Souktik Roy"
+    id: "arXiv:2103.15850"
+    type: "article"
+    location: "Amer. Math. Monthly 130 (2023), 437-445"
+    relationship: "adapts"
+    note: >-
+      The two tools of the paper (variance of window counts over the end blocks,
+      and Lindström's counting of consecutive differences with slack) are
+      formalized. The case analysis of §4 (case (iii) with Claim 4.3) is not
+      followed: each of the four end blocks is bounded separately, which reduces
+      the case analysis to one real variable. Parameters are rounded
+      (β = 1/25, λ = 17/20) and the statement is proved for N ≥ 10^40.
+    author_endorsement: "not-contacted"
+  - title: "On the size of finite Sidon sets"
+    authors:
+      - "Kevin O'Bryant"
+    id: "arXiv:2207.07800"
+    type: "article"
+    location: "https://arxiv.org/abs/2207.07800"
+    relationship: "independently-proves"
+    note: >-
+      The constant 0.99703 is obtained with the same argument as the
+      Balogh–Füredi–Roy bound, with tighter real-number estimates; O'Bryant's
+      own proof is not followed.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #30"
+    type: "web page"
+    location: "https://www.erdosproblems.com/30"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 30 (erdos_30.variants.balogh_furedi_roy, erdos_30.variants.obryant)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/30.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statements. Its IsSidon and maxSidonSubsetCard are
+      specialised to ℕ and spelled out in Challenge.lean.
+    license: "Apache-2.0"
+  - title: "An inequality for B2-sequences"
+    authors:
+      - "Bernt Lindström"
+    type: "article"
+    location: "J. Combinatorial Theory 6 (1969), 211-212"
+    relationship: "background"
+    note: "Lindström's bound and his counting of differences are proved as lemmas."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000061"
+    relationship: "independent"
+    note: "Includes Lindström's bound for erdos_30.variants.lindstrom."
+  - id: "https://github.com/laughingbear/erdos-30-lean"
+    relationship: "independent"
+    note: "Erdős–Turán upper bound and the Singer/Bose lower bound for Erdős Problem 30."
+
+status:
+  scope: >-
+    Both advertised statements are proved in full, as stated in Challenge.lean:
+    for all sufficiently large N (the proofs take N ≥ 10^40 + 1), h(N) ≤ √N +
+    0.998 N^{1/4} and h(N) ≤ √N + 0.99703 N^{1/4}. No explicit threshold is
+    advertised, and the sharper bound of Carter, Hunter and O'Bryant
+    (0.98183, with an O(1) term) is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code CLI with the Aquifer MCP server (search over stored Lean
+        results, elaboration of files against Lean 4 v4.36.0 + Mathlib, final
+        compile and axiom audit), and short Python scripts to check the
+        real-number constants numerically before writing Lean.
+      cost:
+        wall_time: "about one working session per bound (2026-12-02), plus packaging"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The human chose the target statements and asked the agent to prove them;
+        the agent read the paper, planned the proof, wrote all Lean code and
+        checked it.
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. The agent wrote the proofs as reusable lemmas, then this repository
+    was assembled from them without the formal-conjectures and Compfiles
+    dependencies (one Compfiles lemma, the sum of n distinct positive integers
+    is at least n(n+1)/2, is reproved here).
+
+fidelity:
+  divergences: >-
+    None known in the statements, which match formal-conjectures. The proof of
+    the Balogh–Füredi–Roy bound differs from the paper in the end-block case
+    analysis, and the O'Bryant constant is reached by the Balogh–Füredi–Roy
+    method rather than O'Bryant's (see sources).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were checked against formal-conjectures in Lean: with the
+    definitions of Challenge.lean copied next to formal-conjectures' Erdős 30
+    file, IsSidon agrees with formal-conjectures' IsSidon by Iff.rfl, h N =
+    Erdos30.h N is proved, and each advertised statement is proved equivalent to
+    the corresponding erdos_30.variants statement. No human mathematical review
+    of the proof has been done; Lean's kernel checks it.
+
+alignment:
+  namespace: "Erdos30Sidon"
+  statements:
+    - source: "Balogh–Füredi–Roy, main theorem (h(N) ≤ √N + 0.998 N^{1/4} for large N)"
+      lean: "Erdos30Sidon.balogh_furedi_roy"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as erdos_30.variants.balogh_furedi_roy in formal-conjectures."
+    - source: "O'Bryant 2022, h(N) ≤ √N + 0.99703 N^{1/4} for large N"
+      lean: "Erdos30Sidon.obryant"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as erdos_30.variants.obryant in formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statements; Compfiles
+  (Imo1974P4) for the lemma reproved here; PalomarTemplate for the repository
+  layout and checks.
